@@ -161,9 +161,9 @@ The automated tests cover:
 
 ## Screenshots
 
-### Expense Tracker Dashboard
 in the screeenshot file:
 [Expense Tracker]
+
 [Transactions]
 
 ## Team Contributions

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">PERSONAL FINANCE</p><h1>Expense Tracker</h1></div>
+      <label>Reporting month <input type="month" id="month" required></label>
+    </header>
+    <p class="notice">Shared demo workspace • Use fictional transactions only.</p>
+    <section class="summary" aria-label="Monthly totals">
+      <article><span>Income</span><strong id="income" class="positive">—</strong></article>
+      <article><span>Expenses</span><strong id="expense" class="negative">—</strong></article>
+      <article><span>Balance</span><strong id="balance">—</strong></article>
+    </section>
+    <div class="columns">
+      <section class="panel">
+        <h2 id="form-heading">Add transaction</h2>
+        <form id="transaction-form">
+          <label>Title<input id="title" maxlength="100" required placeholder="e.g. Groceries"></label>
+          <div class="form-grid">
+            <label>Type<select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+            <label>Amount (PLN)<input type="number" id="amount" min="0.01" max="10000000" step="0.01" required placeholder="0.00"></label>
+            <label>Category<select id="category" required></select></label>
+            <label>Date<input type="date" id="date" required></label>
+          </div>
+          <div class="actions"><button id="save" type="submit">Add transaction</button><button type="button" class="secondary" id="cancel" hidden>Cancel edit</button></div>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Monthly budget</h2>
+        <form id="budget-form" class="budget-form">
+          <label>Spending limit (PLN)<input id="budget" type="number" min="0" max="10000000" step="0.01" required placeholder="e.g. 2000"></label>
+          <button type="submit">Save budget</button>
+        </form>
+        <div class="progress"><div id="budget-bar"></div></div>
+        <p id="budget-status">Set a monthly budget to track spending.</p>
+        <h3>Spending by category</h3>
+        <div id="category-chart"></div>
+      </section>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section class="panel">
+      <div class="table-head"><h2>Transactions</h2><div class="filters">
+        <input id="search" type="search" aria-label="Search transactions" placeholder="Search title or category">
+        <select id="filter" aria-label="Filter transaction type"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select>
+      </div></div>
+      <div class="table-scroll"><table><thead><tr><th>Date</th><th>Title</th><th>Category</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="transactions"></tbody></table></div>
+      <p id="empty" class="muted" hidden>No matching transactions. Add one to get started.</p>
+    </section>
+    <footer>Personal Expense Tracker · Semester Project</footer>
+  </main>
+</body>
+</html>

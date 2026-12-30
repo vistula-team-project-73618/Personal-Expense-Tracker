@@ -162,12 +162,9 @@ The automated tests cover:
 ## Screenshots
 
 ### Expense Tracker Dashboard
-
-![Expense Tracker](screenshots/expense-tracker.png)
-
-### Transaction Management
-
-![Transactions](screenshots/transactions.png)
+in the screeenshot file:
+[Expense Tracker]
+[Transactions]
 
 ## Team Contributions
 

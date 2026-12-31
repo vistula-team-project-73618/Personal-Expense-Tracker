@@ -162,9 +162,10 @@ The automated tests cover:
 ## Screenshots
 
 in the screeenshot file:
-[Expense Tracker]
 
-[Transactions]
+![Expense Tracker](screenshots/Expense%20tracker.png)
+
+![Transactions](screenshots/Transactions.png)
 
 ## Team Contributions
 

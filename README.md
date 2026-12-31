@@ -20,7 +20,7 @@ The application provides transaction management, financial summaries, spending c
 ## Project Links
 
 - Repository: https://github.com/vistula-team-project-73618/Personal-Expense-Tracker
-- Live Application: (https://junaidayyan.pythonanywhere.com/)
+- Live Application: https://junaidayyan.pythonanywhere.com/
 - Demonstration: Available through the live application link above.
 
 ## Features

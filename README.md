@@ -161,7 +161,7 @@ The automated tests cover:
 
 ## Screenshots
 
-![Expense Tracker](screenshots/Expense%20tracker.png)
+![Expense Tracker]screenshots/ExpenseTracker.png
 
 ![Transactions](screenshots/Transactions.png)
 

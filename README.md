@@ -169,19 +169,20 @@ The automated tests cover:
 
 ### Junaid Ayyan Mohammed Abdul
 
-- Led project setup, application integration, testing and deployment.
+- Led project setup, application integration and overall development coordination.
 - Managed the GitHub repository and initial source code upload.
 - Configured and deployed the Flask application on PythonAnywhere.
-- Added transaction sorting by amount and extended the Clear Filters functionality.
-- Performed functional testing and verified automated backend tests.
+- Implemented transaction sorting by amount.
+- Contributed to the Clear Filters functionality and application integration.
+- Performed functional testing and verified application behaviour.
 - Participated in GitHub collaboration through commits and Pull Requests.
 
 ### Amar Eyvazov
 
-- Added transaction-count functionality.
+- Implemented transaction-count functionality.
 - Implemented the Clear Filters feature.
 - Added an automated test for monthly budget updates.
-- Reviewed and improved project documentation and screenshots.
+- Improved project documentation and screenshots.
 - Reviewed and merged Pull Requests.
 - Participated in application testing and verification.
 

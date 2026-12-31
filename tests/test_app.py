@@ -66,6 +66,12 @@ class ExpenseTrackerTests(unittest.TestCase):
         self.assertEqual(self.client.put("/api/budgets/invalid", json={"amount":"100"}).status_code, 400)
         self.assertEqual(self.client.put("/api/budgets/2026-12", json={"amount":"-10"}).status_code, 400)
 
+    def test_budget_update(self):
+        self.client.put("/api/budgets/2026-12", json={"amount": "50"})
+        self.client.put("/api/budgets/2026-12", json={"amount": "80"})
+        summary = self.client.get("/api/summary?month=2026-12").json
+        self.assertEqual(summary["budget"], 8000)
+      
     def test_sql_parameterization(self):
         result = self.add(title="Lunch'); DROP TABLE transactions;--")
         self.assertEqual(result.status_code, 201)

@@ -94,6 +94,7 @@ function displayTransactions() {
     el("transactions").append(row);
   }
   el("empty").hidden = filtered.length !== 0;
+  el("count").textContent = `Showing ${filtered.length} of ${transactions.length} transactions`;
 }
 function displaySummary(s) {
   for (const key of ["income", "expense", "balance"]) el(key).textContent = format(s[key]);

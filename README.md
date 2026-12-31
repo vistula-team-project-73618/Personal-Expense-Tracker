@@ -169,7 +169,7 @@ The automated tests cover:
 
 ### Junaid Ayyan Mohammed Abdul
 
-- Led project setup, integration and adaptation of the AI-assisted initial application.
+- Led project setup, application integration, testing and deployment.
 - Managed the GitHub repository and initial source code upload.
 - Configured and deployed the Flask application on PythonAnywhere.
 - Added transaction sorting by amount and extended the Clear Filters functionality.

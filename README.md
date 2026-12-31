@@ -170,25 +170,12 @@ in the screeenshot file:
 ## Team Contributions
 
 ### Junaid Ayyan Mohammed Abdul
-
-Completed:
-- Local project setup and application execution
-- Initial functional testing
-- GitHub repository creation and source code upload
-
-Planned responsibilities:
-- Backend and database review
-- API integration testing
-- Public deployment and project documentation
+- Application source code and initial upload
+- Local setup and initial testing
 
 ### Amar Eyvazov
-
-Planned responsibilities:
-- Frontend improvements
-- Transaction and validation testing
-- Bug fixes and GitHub Pull Requests
-
-Final contributions will be updated after completion.
+- Testing of the live application
+- README link and screenshot fixes
 
 ## Security and Limitations
 

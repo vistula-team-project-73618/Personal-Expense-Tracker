@@ -167,21 +167,26 @@ The automated tests cover:
 
 ## Team Contributions
 
+## Team Contributions
+
 ### Junaid Ayyan Mohammed Abdul
-- Led the initial development and implementation of the Personal Expense Tracker application.
-- Designed and implemented the backend architecture using Python and Flask.
-- Developed REST API endpoints for transaction and budget management.
-- Designed the SQLite database structure and implemented persistent data storage.
-- Implemented the core application logic, including transaction CRUD operations, monthly summaries and budget calculations.
-- Developed the initial frontend structure and integrated it with the backend.
+
+- Led project setup, integration and adaptation of the AI-assisted initial application.
+- Managed the GitHub repository and initial source code upload.
+- Configured and deployed the Flask application on PythonAnywhere.
+- Added transaction sorting by amount and extended the Clear Filters functionality.
+- Performed functional testing and verified automated backend tests.
+- Participated in GitHub collaboration through commits and Pull Requests.
 
 ### Amar Eyvazov
-- Contributed to frontend development by implementing transaction-count functionality and improving the transaction filtering interface.
-- Enhanced the user experience by implementing a Clear Filters feature and improving the interaction between search and filtering controls.
-- Contributed to backend quality assurance by developing automated tests for monthly budget updates and summary calculations.
-- Reviewed and improved project documentation, including README structure, setup instructions and project presentation materials.
-- Participated in application verification, testing and final submission preparation.
-- Contributed to improving the overall reliability, usability and maintainability of the application through development and testing activities.
+
+- Added transaction-count functionality.
+- Implemented the Clear Filters feature.
+- Added an automated test for monthly budget updates.
+- Reviewed and improved project documentation and screenshots.
+- Reviewed and merged Pull Requests.
+- Participated in application testing and verification.
+
 
 ## Security and Limitations
 

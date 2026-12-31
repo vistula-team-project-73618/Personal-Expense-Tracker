@@ -161,7 +161,7 @@ The automated tests cover:
 
 ## Screenshots
 
-![Expense Tracker]screenshots/ExpenseTracker.png
+![Expense Tracker]https://github.com/vistula-team-project-73618/Personal-Expense-Tracker/blob/main/screenshots/ExpenseTracker.png?raw=true
 
 ![Transactions](screenshots/Transactions.png)
 

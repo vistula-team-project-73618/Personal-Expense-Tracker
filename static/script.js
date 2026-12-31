@@ -1,3 +1,4 @@
+
 const el = id => document.getElementById(id);
 const categories = {
   income: ["Salary", "Other income"],
@@ -25,10 +26,12 @@ async function api(url, method="GET", body) {
   }
   return response.status === 204 ? null : response.json();
 }
+
 function message(text, error=false) {
   el("message").textContent = text;
   el("message").classList.toggle("error", error);
 }
+
 function setCategories() {
   el("category").replaceChildren();
   categories[el("type").value].forEach(category => {
@@ -38,6 +41,7 @@ function setCategories() {
     el("category").append(option);
   });
 }
+
 function resetForm() {
   editing = null;
   el("transaction-form").reset();
@@ -47,6 +51,7 @@ function resetForm() {
   el("save").textContent = "Add transaction";
   el("cancel").hidden = true;
 }
+
 function startEdit(t) {
   editing = t.id;
   el("title").value = t.title;
@@ -60,11 +65,22 @@ function startEdit(t) {
   el("cancel").hidden = false;
   el("title").focus();
 }
+
 function displayTransactions() {
   const query = el("search").value.trim().toLowerCase();
   const kind = el("filter").value;
+  const sort = el("sort").value;
+
   const filtered = transactions.filter(t => (kind === "all" || t.type === kind) &&
     (t.title + " " + t.category).toLowerCase().includes(query));
+
+  // Sort transactions by the selected amount order.
+  if (sort === "highest") {
+    filtered.sort((a, b) => b.amount_cents - a.amount_cents);
+  } else if (sort === "lowest") {
+    filtered.sort((a, b) => a.amount_cents - b.amount_cents);
+  }
+
   el("transactions").replaceChildren();
   for (const t of filtered) {
     const row = document.createElement("tr");
@@ -96,6 +112,7 @@ function displayTransactions() {
   el("empty").hidden = filtered.length !== 0;
   el("count").textContent = `Showing ${filtered.length} of ${transactions.length} transactions`;
 }
+
 function displaySummary(s) {
   for (const key of ["income", "expense", "balance"]) el(key).textContent = format(s[key]);
   el("balance").className = s.balance < 0 ? "negative" : "positive";
@@ -107,7 +124,9 @@ function displaySummary(s) {
     : s.expense > s.budget ? "Budget exceeded by " + format(s.expense - s.budget)
     : format(s.budget - s.expense) + " remaining";
   el("category-chart").replaceChildren();
+
   if (!s.categories.length) el("category-chart").textContent = "No expenses this month.";
+
   s.categories.forEach(c => {
     const row = document.createElement("div"); row.className = "chart-row";
     const label = document.createElement("div"); label.className = "chart-label";
@@ -120,6 +139,7 @@ function displaySummary(s) {
     track.append(fill); row.append(label, track); el("category-chart").append(row);
   });
 }
+
 async function refresh() {
   const version = ++loadVersion;
   const month = encodeURIComponent(el("month").value);
@@ -129,20 +149,27 @@ async function refresh() {
   displayTransactions();
   displaySummary(summary);
 }
+
 el("type").addEventListener("change", setCategories);
 el("cancel").addEventListener("click", resetForm);
 el("search").addEventListener("input", displayTransactions);
+el("sort").addEventListener("change", displayTransactions);
+
 el("clear").addEventListener("click", () => {
   el("search").value = "";
   el("filter").value = "all";
+  el("sort").value = "newest";
   displayTransactions();
 });
+
 el("filter").addEventListener("change", displayTransactions);
+
 el("month").addEventListener("change", () => {
   if (!el("month").value) { el("month").value = localDate(new Date()).slice(0,7); }
   resetForm();
   refresh().catch(error => message(error.message, true));
 });
+
 el("transaction-form").addEventListener("submit", async event => {
   event.preventDefault();
   const data = {title: el("title").value, type: el("type").value, amount: el("amount").value, category: el("category").value, date: el("date").value};
@@ -157,6 +184,7 @@ el("transaction-form").addEventListener("submit", async event => {
   } catch (error) { message(error.message, true); }
   finally { el("save").disabled = false; }
 });
+
 el("budget-form").addEventListener("submit", async event => {
   event.preventDefault();
   try {
@@ -165,5 +193,6 @@ el("budget-form").addEventListener("submit", async event => {
     message("Budget saved.");
   } catch (error) { message(error.message, true); }
 });
+
 setCategories();
 refresh().catch(error => message(error.message, true));

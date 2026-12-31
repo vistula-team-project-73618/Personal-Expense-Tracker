@@ -131,6 +131,11 @@ async function refresh() {
 el("type").addEventListener("change", setCategories);
 el("cancel").addEventListener("click", resetForm);
 el("search").addEventListener("input", displayTransactions);
+el("clear").addEventListener("click", () => {
+  el("search").value = "";
+  el("filter").value = "all";
+  displayTransactions();
+});
 el("filter").addEventListener("change", displayTransactions);
 el("month").addEventListener("change", () => {
   if (!el("month").value) { el("month").value = localDate(new Date()).slice(0,7); }

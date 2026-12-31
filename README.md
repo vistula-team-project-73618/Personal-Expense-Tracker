@@ -167,8 +167,6 @@ The automated tests cover:
 
 ## Team Contributions
 
-## Team Contributions
-
 ### Junaid Ayyan Mohammed Abdul
 
 - Led project setup, integration and adaptation of the AI-assisted initial application.
